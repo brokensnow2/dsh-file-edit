@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Edit in preview",
+    "description": "Adds a small pencil button to the right-sidebar file preview. Editing opens a text area over the file; Save writes the text back to disk through the Host, checked against your Session's own sandbox policy.",
+    "detail": "docs/DETAIL.md"
+  }
+}

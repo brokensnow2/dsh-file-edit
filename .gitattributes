@@ -1,0 +1,9 @@
+# Store everything with LF, whatever the platform checks out.
+# Without this, Windows checkouts get CRLF and the same file has different
+# bytes per machine, which shows up as phantom diffs and can break the CSS
+# template strings and regexes in client.js.
+* text=auto eol=lf
+
+# Binary assets keep their bytes untouched.
+*.svg text eol=lf
+*.png binary
