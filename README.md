@@ -14,15 +14,15 @@ There is a complete, excellent alternative in the ecosystem:
 which replaces the whole right column with a VS Code-style explorer, a
 multi-tab editor with 15-language highlighting, and full Git integration.
 
-This plugin is the opposite trade: 785 lines, no build step, no dependencies,
-one button. If you want syntax colours while editing or need Git, use
-`solution-explorer`. If you want to fix a typo in a Markdown file while the
-preview is open, this is lighter.
+This plugin is the opposite trade: 677 lines of plain JavaScript across two
+files, no build step, no dependencies, one button. If you want syntax colours
+while editing or need Git, use `solution-explorer`. If you want to fix a typo in
+a Markdown file while the preview is open, this is lighter.
 
 ## Install
 
 ```sh
-dsh plugin --profile web add github:<your-name>/dsh-file-edit
+dsh plugin --profile web add github:brokensnow2/dsh-file-edit
 ```
 
 Or from a local checkout:
@@ -31,7 +31,18 @@ Or from a local checkout:
 dsh plugin --profile web add /path/to/dsh-file-edit
 ```
 
-Restart `dsh web` afterwards; the Host half loads at startup.
+Then confirm the bundle is listed, and restart `dsh web` — the Host half loads at
+startup:
+
+```sh
+dsh --profile web --dump-config | grep file-edit
+```
+
+> A git install adds the dependency but may not add the bundle to the profile.
+> If the plugin does not appear after a restart, add `"dsh-file-edit"` to
+> `dsh.profile.bundles` in your profile's `package.json`. Write that file as
+> plain UTF-8 without a BOM — PowerShell 5.1's `Set-Content -Encoding UTF8`
+> adds one, and DSH refuses to start on a manifest that begins with it.
 
 ## Use
 
